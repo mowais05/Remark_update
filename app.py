@@ -9,8 +9,13 @@ import streamlit.components.v1 as components
 # --- CONFIGURATION (SECURE) ---
 APP_PASSWORD = "vddf2jjwm3"
 
-# Direct Token Set for Local Testing
-GITHUB_TOKEN = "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"
+# Token code me nahi, Streamlit Secrets me rahta hai
+try:
+    GITHUB_TOKEN = st.secrets["GITHUB_TOKEN"]
+except Exception:
+    st.error("GITHUB_TOKEN nahi mila. Ise Streamlit Secrets me add karein.")
+    st.stop()
+
 REPO_NAME = "mowais05/Remark_update" 
 
 FILE_PATH = "database.xlsx"
@@ -234,14 +239,32 @@ if "authenticated" not in st.session_state:
     st.session_state.authenticated = False
 
 if not st.session_state.authenticated:
-    st.title("🛡️ Secure Access")
-    pwd = st.text_input("Enter Password", type="password")
-    if st.button("Unlock System"):
-        if pwd == APP_PASSWORD: 
-            st.session_state.authenticated = True
-            st.rerun()
-        else:
-            st.error("❌ Incorrect Password")
+    st.markdown("""
+    <style>
+    [data-testid="stMainBlockContainer"] {max-width: 460px; padding-top: 12vh;}
+    .st-key-login_card {background: #18222f; border-radius: 16px; padding: 2rem 1.75rem;
+        border-top: 6px solid #f5b81c; box-shadow: 0 18px 40px rgba(24,34,47,.28);}
+    .st-key-login_card h1 {color: #fff; font-size: 2rem; text-align: center; padding: 0;}
+    .st-key-login_card p, .st-key-login_card label {color: #dbe3ee;}
+    .login-sub, .login-by {text-align: center;}
+    .st-key-login_card .stElementContainer, .st-key-login_card .stButton, .st-key-login_card .stButton button {width: 100% !important;}
+    .st-key-login_card .stButton button { background: #f5b81c; border: 0;}
+    .st-key-login_card .stButton button p {color: #18222f; font-weight: 700;}
+    .login-by {margin-top: .75rem; font-size: .9rem;}
+    .login-by b {color: #f5b81c;}
+    </style>
+    """, unsafe_allow_html=True)
+    with st.container(key="login_card"):
+        st.title("DYNAMO SMART PORTAL")
+        st.markdown('<p class="login-sub">🛡️ Secure Access</p>', unsafe_allow_html=True)
+        pwd = st.text_input("Enter Password", type="password")
+        if st.button("Unlock System"):
+            if pwd == APP_PASSWORD: 
+                st.session_state.authenticated = True
+                st.rerun()
+            else:
+                st.error("❌ Incorrect Password")
+        st.markdown('<p class="login-by">Engineered by <b>Owais</b></p>', unsafe_allow_html=True)
     st.stop()
 
 # --- MAIN APP ---
